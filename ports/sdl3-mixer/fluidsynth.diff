@@ -1,17 +1,19 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index b26ebc9..1043bf6 100644
+index b26ebc9..f4923ef 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -270,6 +270,8 @@ target_include_directories(${sdl3_mixer_target_name} PRIVATE $<TARGET_PROPERTY:S
+@@ -268,9 +268,7 @@ target_compile_definitions(${sdl3_mixer_target_name} PRIVATE
+ # Make sure SDL3's include directory comes first
+ target_include_directories(${sdl3_mixer_target_name} PRIVATE $<TARGET_PROPERTY:SDL3::Headers,INTERFACE_INCLUDE_DIRECTORIES>)
  target_link_libraries(${sdl3_mixer_target_name} PUBLIC SDL3::Headers)
- if(SDLMIXER_BUILD_SHARED_LIBS)
-     target_link_libraries(${sdl3_mixer_target_name} PRIVATE SDL3::SDL3-shared)
-+else()
-+    target_link_libraries(${sdl3_mixer_target_name} PRIVATE SDL3::SDL3)
- endif()
+-if(SDLMIXER_BUILD_SHARED_LIBS)
+-    target_link_libraries(${sdl3_mixer_target_name} PRIVATE SDL3::SDL3-shared)
+-endif()
++target_link_libraries(${sdl3_mixer_target_name} PRIVATE ${sdl3_target_name})
  sdl_add_warning_options(${sdl3_mixer_target_name} WARNING_AS_ERROR ${SDLMIXER_WERROR})
  if(WIN32 AND BUILD_SHARED_LIBS)
-@@ -911,7 +913,7 @@ if(SDLMIXER_MIDI_FLUIDSYNTH)
+     target_sources(${sdl3_mixer_target_name} PRIVATE
+@@ -911,7 +909,7 @@ if(SDLMIXER_MIDI_FLUIDSYNTH)
          message(STATUS "${PROJECT_NAME}: Using FluidSynth from CMake variable")
          set(SDLMIXER_MIDI_FLUIDSYNTH_ENABLED TRUE)
      else()
