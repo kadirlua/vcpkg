@@ -1,7 +1,17 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
+index b26ebc9..1043bf6 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -911,7 +911,7 @@ if(SDLMIXER_MIDI_FLUIDSYNTH)
+@@ -270,6 +270,8 @@ target_include_directories(${sdl3_mixer_target_name} PRIVATE $<TARGET_PROPERTY:S
+ target_link_libraries(${sdl3_mixer_target_name} PUBLIC SDL3::Headers)
+ if(SDLMIXER_BUILD_SHARED_LIBS)
+     target_link_libraries(${sdl3_mixer_target_name} PRIVATE SDL3::SDL3-shared)
++else()
++    target_link_libraries(${sdl3_mixer_target_name} PRIVATE SDL3::SDL3)
+ endif()
+ sdl_add_warning_options(${sdl3_mixer_target_name} WARNING_AS_ERROR ${SDLMIXER_WERROR})
+ if(WIN32 AND BUILD_SHARED_LIBS)
+@@ -911,7 +913,7 @@ if(SDLMIXER_MIDI_FLUIDSYNTH)
          message(STATUS "${PROJECT_NAME}: Using FluidSynth from CMake variable")
          set(SDLMIXER_MIDI_FLUIDSYNTH_ENABLED TRUE)
      else()
@@ -11,9 +21,20 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
              set(SDLMIXER_MIDI_FLUIDSYNTH_ENABLED TRUE)
              message(STATUS "Using system FluidSynth")
 diff --git a/cmake/SDL3_mixerConfig.cmake.in b/cmake/SDL3_mixerConfig.cmake.in
+index 815faa4..b51613d 100644
 --- a/cmake/SDL3_mixerConfig.cmake.in
 +++ b/cmake/SDL3_mixerConfig.cmake.in
-@@ -98,7 +98,7 @@ if(EXISTS "${CMAKE_CURRENT_LIST_DIR}/SDL3_mixer-static-targets.cmake")
+@@ -8,6 +8,9 @@ set_package_properties(SDL3_mixer PROPERTIES
+     DESCRIPTION "SDL_mixer is a sample multi-channel audio mixer library"
+ )
+ 
++include(CMakeFindDependencyMacro)
++find_dependency(SDL3 CONFIG)
++
+ set(SDL3_mixer_FOUND               ON)
+ 
+ set(SDLMIXER_VENDORED              @SDLMIXER_VENDORED@)
+@@ -98,7 +101,7 @@ if(EXISTS "${CMAKE_CURRENT_LIST_DIR}/SDL3_mixer-static-targets.cmake")
          endif()
  
          if(SDLMIXER_MIDI_FLUIDSYNTH AND NOT TARGET FluidSynth::libfluidsynth)
